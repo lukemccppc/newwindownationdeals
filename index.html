@@ -121,16 +121,6 @@
 		/* Desktop-only hero: two one-line headlines + a row of pill callouts */
 		@media screen and (min-width: 769px) {
 			.herowrap .column.is-8 { container-type: inline-size; }
-			/* Gradient overlay on the hero photo: 55% -> 30% -> 0% left to right */
-			.herowrap { position: relative; }
-			.herowrap::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				background: linear-gradient(to right, rgba(20,30,42,.55) 0%, rgba(20,30,42,.30) 50%, rgba(20,30,42,0) 100%);
-				pointer-events: none;
-			}
-			.herowrap > .container { position: relative; z-index: 1; }
 
 			/* Headline hierarchy: big 50% OFF, sub line, small AND, main offer line */
 			.desktop-headline { margin-bottom: 24px; }

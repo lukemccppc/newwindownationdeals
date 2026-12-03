@@ -122,6 +122,17 @@
 		@media screen and (min-width: 769px) {
 			.herowrap .column.is-8 { container-type: inline-size; }
 
+			/* Gradient overlay on the hero photo: 55% -> 30% -> 0% left to right */
+			.herowrap { position: relative; }
+			.herowrap::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(to right, rgba(20,30,42,.55) 0%, rgba(20,30,42,.30) 50%, rgba(20,30,42,0) 100%);
+				pointer-events: none;
+			}
+			.herowrap > .container { position: relative; z-index: 1; }
+
 			/* Headline hierarchy: big 50% OFF, sub line, small AND, main offer line */
 			.desktop-headline { margin-bottom: 24px; }
 			.desktop-headline .title {
@@ -129,8 +140,8 @@
 				white-space: nowrap;
 				text-shadow: 3px 3px 8px rgba(0,0,0,0.55);
 			}
-			.desktop-headline .dh-big  { font-size: min(70px, 7.9cqi) !important; font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; }
-			.desktop-headline .dh-main { font-size: min(39px, 4.3cqi) !important; font-weight: 800; margin-top: 18px !important; }
+			.desktop-headline .dh-big  { font-size: min(70px, 7.9cqi) !important; font-weight: 700; line-height: 1.05; }
+			.desktop-headline .dh-main { font-size: min(39px, 4.3cqi) !important; font-weight: 700; margin-top: 18px !important; }
 
 			/* Callouts: two pills side by side, third as white text below */
 			.callout-row {

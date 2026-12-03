@@ -51,6 +51,7 @@
 		/* Mobile-only layout adjustments */
 		.mobile-headline { display: none; }
 		.header-cta { display: none; }
+		.mobile-only { display: none; }
 
 		@media screen and (max-width: 768px) {
 			/* No sideways overflow (Bulma .columns negative margins caused a white strip on the right) */
@@ -123,6 +124,31 @@
 				transform: none;
 			}
 			#pii { scroll-margin-top: 80px; }
+
+			/* Mobile-only text swaps */
+			.desktop-only { display: none; }
+			.mobile-only { display: inline; }
+
+			/* Award logos: 2x2 grid with the fifth centered below */
+			.awards-grid {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				align-items: center;
+			}
+			.awards-grid > .column {
+				flex: 0 0 50%;
+				max-width: 50%;
+				padding: 10px;
+			}
+			.awards-grid > .column img {
+				max-width: 100%;
+				height: auto;
+			}
+
+			/* Tighter gap between the last form field and the disclaimer */
+			.form-disclaimer { margin-top: 12px !important; }
+			#pii .field:last-of-type { margin-bottom: 0; }
 
 			/* Drop shadow on every line of the hero headline */
 			.mobile-headline .title {
@@ -266,7 +292,7 @@
 									  </div>
 									  <p class="help is-danger">This zip code is invalid.</p>
 									</div>
-									<div class="has-text-centered has-text-white mt-6 is-size-7">
+									<div class="has-text-centered has-text-white mt-6 is-size-7 form-disclaimer">
 										By clicking "Get Free Estimate", you are authorizing Window Nation, to deliver telemarketing promotions for home improvement products or services by email or by using an automatic telephone dialing system or an artificial or prerecorded voice and text messages to the phone numbers you provided above. You are not required to sign this agreement as a condition of purchasing any property, goods, or services.
 									</div>
 									<div class="has-text-centered"><div class="btn-large mt-4 is-flex is-justify-content-center button is-large" id="submit"><span class="subtxt">Get Free Estimate</span></div>
@@ -303,7 +329,7 @@
 		<div class="container">
 			<div class="columns py-6 px-3 has-text-centered">
 				<div class="column">
-					<h2 class="title is-huge has-text-white my-0">2M+</h2>
+					<h2 class="title is-huge has-text-white my-0"><span class="desktop-only">2M+</span><span class="mobile-only">3M+</span></h2>
 					<h5 class="title is-5 has-text-yellow">Windows Installed</h5>
 				</div>
 				<div class="column">
@@ -372,7 +398,7 @@
 	<div class="whitewrap">
 		<div class="container py-6 px-3">
 			<h2 class="title is-3 has-text-centered">Award-Winning National Window Professionals</h2>
-			<div class="columns has-text-centered">
+			<div class="columns has-text-centered awards-grid">
 				<div class="column">
 					<img src="https://windownationdeals.com/images/RM_Big50-01.webp" loading="lazy">
 				</div>
@@ -575,7 +601,9 @@
 		if (!header || !cta) return;
 		var mq = window.matchMedia('(max-width: 768px)');
 		function update() {
-			header.classList.toggle('is-scrolled', mq.matches && window.scrollY > 10);
+			var form = document.querySelector('.formwrap');
+			var pastForm = form && form.getBoundingClientRect().bottom < header.offsetHeight;
+			header.classList.toggle('is-scrolled', mq.matches && !!pastForm);
 		}
 		window.addEventListener('scroll', update, { passive: true });
 		window.addEventListener('resize', update);
